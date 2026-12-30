@@ -11,12 +11,10 @@
     inetutils # telnet
     jq
     lazygit
-    neovim
     nerd-fonts.meslo-lg
     nmap
     ripgrep
-    stow
-    tree-sitter
+    tree
     unzip
     wget
     xxhash

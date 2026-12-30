@@ -10,6 +10,12 @@ if [ "$(id -u)" -eq 0 ]; then
 fi
 USER="$(id -un)"
 export USER
+export NIX_CONFIG_DIR="$repo"
+
+if [ ! -e "$repo/dotfiles/zsh" ]; then
+  echo "==> Fetching the dotfiles submodule"
+  git -C "$repo" submodule update --init
+fi
 
 case "$(uname -s)/$(uname -m)" in
   Linux/x86_64) system=x86_64-linux ;;
@@ -46,18 +52,17 @@ echo "==> Applying the configuration for $system (the first run downloads severa
 # "path:" also picks up files you have not added to git yet.
 nix run "path:$repo#home-manager" -- switch --impure -b backup --flake "path:$repo#$system"
 
-mise_config="$HOME/.config/mise/config.toml"
-if [ -e "$mise_config" ] && [ ! "$mise_config" -ef "$repo/mise/config.toml" ]; then
-  echo "==> Keeping your existing $mise_config"
-else
-  mkdir -p "$(dirname "$mise_config")"
-  ln -sfn "$repo/mise/config.toml" "$mise_config"
-fi
-
 echo "==> Installing the default node, python, terraform, kubectl and helm"
 for bin in "$HOME/.nix-profile/bin" "$HOME/.local/state/nix/profile/bin"; do
   [ -x "$bin/mise" ] && PATH="$bin:$PATH"
 done
 (cd "$HOME" && mise install)
+
+# Lets Alacritty use the graphics card on non-NixOS Linux.
+if [ "$(uname -s)" = Linux ] && [ ! -e /run/opengl-driver ]; then
+  echo "==> Setting up graphics drivers (needs sudo)"
+  sudo "$(command -v non-nixos-gpu-setup)" ||
+    echo "Graphics setup failed, so Alacritty may not start. Everything else is installed." >&2
+fi
 
 echo "==> Done. Open a new terminal, then see \"After installing\" in README.md."

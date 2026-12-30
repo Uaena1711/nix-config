@@ -22,7 +22,12 @@
             inherit system;
             config.allowUnfree = true; # claude-code, ngrok
           };
-          modules = [ ./home ];
+          extraSpecialArgs = {
+            # Where this repo is checked out. install.sh sets it, so dotfiles can be
+            # linked to the working copy instead of a read-only copy in the Nix store.
+            repoDir = builtins.getEnv "NIX_CONFIG_DIR";
+          };
+          modules = [ ./users/laptop/laptop.nix ];
         });
 
       # The home-manager CLI, pinned by flake.lock.

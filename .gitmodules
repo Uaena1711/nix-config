@@ -1,0 +1,4 @@
+[submodule "dotfiles"]
+	path = dotfiles
+	url = https://github.com/Uaena1711/dotfiles.git
+	branch = main

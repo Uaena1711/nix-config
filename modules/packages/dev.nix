@@ -1,5 +1,5 @@
 # Languages, linters and coding agents.
-# node and python are in ../../mise/config.toml because their versions change per project.
+# node and python are in mise/config.toml because their versions change per project.
 { pkgs, ... }:
 {
   home.packages = with pkgs; [

@@ -1,5 +1,5 @@
 # Cloud, Kubernetes and infrastructure tools.
-# terraform, kubectl and helm are in ../../mise/config.toml because their versions change per project.
+# terraform, kubectl and helm are in mise/config.toml because their versions change per project.
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
