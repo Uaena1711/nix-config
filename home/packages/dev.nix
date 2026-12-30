@@ -26,11 +26,10 @@
     poetry
     uv
 
-    # Java, build tools, database client
+    # Java, build tools
     cmake
     gnumake
     jdk17
-    postgresql # psql
 
     # Docs and shell checks
     lychee

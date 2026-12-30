@@ -79,7 +79,7 @@ Nix is a poor fit on ordinary Linux for system services and graphical apps, so u
 
 - **Docker Engine:** <https://docs.docker.com/engine/install/>
 - **VPN:** NetBird, Cloudflare WARP, OpenVPN
-- **Apps:** Alacritty (its settings are included), a browser, VS Code, Cursor, Zed, DBeaver, Postman, Lens, MongoDB Compass, Burp Suite, draw.io, OBS, VLC, CopyQ, Zoom
+- **Apps:** Alacritty (its settings are included), a browser, VS Code, Cursor, Zed, Postman, Lens, Burp Suite, draw.io, OBS, VLC, CopyQ, Zoom
 
 ## Private settings
 
