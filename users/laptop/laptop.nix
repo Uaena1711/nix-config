@@ -6,7 +6,7 @@
     ../../modules/packages/core.nix
     ../../modules/packages/devops.nix
     ../../modules/packages/dev.nix
-    ../../modules/packages/extras.nix # large; comment out for a lighter install
+    ../../modules/packages/extras.nix # empty for now
   ];
 
   within.alacritty.enable = true;

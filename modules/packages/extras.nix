@@ -1,14 +1,6 @@
-# Large or occasional tools.
+# Large or occasional tools. Empty for now; add package names between the brackets.
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
-    imagemagick
-    ocrmypdf
-    ollama
-    pandoc
-    poppler-utils
-    prowler
-    tesseract
-    whisper-cpp
   ];
 }

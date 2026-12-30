@@ -20,7 +20,7 @@
         home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs {
             inherit system;
-            config.allowUnfree = true; # claude-code, ngrok
+            config.allowUnfree = true; # claude-code
           };
           extraSpecialArgs = {
             # Where this repo is checked out. install.sh sets it, so dotfiles can be

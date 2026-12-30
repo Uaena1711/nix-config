@@ -6,7 +6,6 @@
     # Cloud
     aws-vault
     awscli2
-    databricks-cli
     google-cloud-sdk
     ssm-session-manager-plugin
 
@@ -25,8 +24,5 @@
     actionlint
     terraform-docs
     trivy
-
-    # Networking
-    ngrok
   ];
 }

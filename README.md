@@ -83,7 +83,7 @@ Makefile                shortcuts for everyday changes
 flake.nix, flake.lock   where packages come from, and their exact versions
 mise/config.toml        default node, python, terraform, kubectl, helm
 users/laptop/laptop.nix what this machine gets
-modules/packages/       tool lists: core, devops, dev, extras (large)
+modules/packages/       tool lists: core, devops, dev, extras (empty for now)
 modules/home-manager/   one file per program: zsh, tmux, neovim, alacritty, herdr, git, mise
 dotfiles/               the settings themselves (submodule)
 ```
