@@ -27,7 +27,11 @@
             # linked to the working copy instead of a read-only copy in the Nix store.
             repoDir = builtins.getEnv "NIX_CONFIG_DIR";
           };
-          modules = [ ./users/laptop/laptop.nix ];
+          modules = [
+            (if nixpkgs.lib.hasSuffix "darwin" system
+             then ./users/mac/mac.nix
+             else ./users/laptop/laptop.nix)
+          ];
         });
 
       # The home-manager CLI, pinned by flake.lock.

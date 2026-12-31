@@ -1,0 +1,23 @@
+# Mac apps, installed with `make apps`. Command-line tools belong in modules/packages/.
+brew "opencode" # the Nix version compiles Node.js on a Mac
+
+cask "claude"
+cask "docker-desktop"
+cask "drawio"
+cask "google-chrome"
+cask "obs"
+cask "vlc"
+cask "zoom"
+
+# Editors and API tools
+cask "burp-suite"
+cask "grok-build-app" # Cursor
+cask "lens"
+cask "postman"
+cask "visual-studio-code"
+cask "zed"
+
+# VPN
+cask "cloudflare-warp"
+cask "netbird-app"
+cask "openvpn-connect"

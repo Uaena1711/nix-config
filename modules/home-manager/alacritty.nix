@@ -9,5 +9,8 @@ in
   config = lib.mkIf cfg.enable {
     home.packages = [ pkgs.alacritty ];
     xdg.configFile."alacritty/alacritty.toml".source = link "alacritty.toml";
+    # Font size and window style differ per system; alacritty.toml imports this file.
+    xdg.configFile."alacritty/os.toml".source =
+      link (if pkgs.stdenv.hostPlatform.isDarwin then "macos.toml" else "linux.toml");
   };
 }

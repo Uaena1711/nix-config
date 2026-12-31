@@ -1,12 +1,15 @@
 # Shortcuts for everyday changes. The first install uses ./install.sh.
 .DEFAULT_GOAL := help
-.PHONY: help home update pull dotfiles-pull push default-shell
+.PHONY: help home apps update pull dotfiles-pull push default-shell
 
 help: ## List commands
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  make %-15s %s\n", $$1, $$2}'
 
 home: ## Apply your changes to this machine
 	./install.sh
+
+apps: ## Mac only: install the apps in users/mac/Brewfile
+	brew bundle --file=users/mac/Brewfile
 
 update: ## Get newer package versions, then apply
 	nix flake update

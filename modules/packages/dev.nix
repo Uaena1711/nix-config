@@ -1,6 +1,6 @@
 # Languages, linters and coding agents.
 # node and python are in mise/config.toml because their versions change per project.
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   home.packages = with pkgs; [
     # Go
@@ -37,7 +37,8 @@
 
     # Coding agents
     claude-code
-    opencode
     repomix
-  ];
+  ]
+  # On a Mac this would compile Node.js from source, so it's in users/mac/Brewfile.
+  ++ lib.optional stdenv.hostPlatform.isLinux opencode;
 }
