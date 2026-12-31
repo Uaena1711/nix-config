@@ -13,21 +13,15 @@ You need `sudo` access and about 20 GB of free disk space.
 **1. Get the basics.** On Ubuntu or Debian:
 
 ```sh
-sudo apt update && sudo apt install -y git curl xz-utils gh
+sudo apt update && sudo apt install -y git curl xz-utils
 ```
 
-On a Mac, install [Homebrew](https://brew.sh), follow the two "Next steps" commands it prints, then:
-
-```sh
-brew install gh
-```
+On a Mac, install [Homebrew](https://brew.sh), follow the two "Next steps" commands it prints. That also installs git.
 
 **2. Install everything**, as your normal user (not root):
 
 ```sh
-gh auth login    # both repos are private, so sign in first
-gh auth setup-git
-gh repo clone Uaena1711/nix-config ~/nix-config -- --recurse-submodules
+git clone --recurse-submodules https://github.com/Uaena1711/nix-config.git ~/nix-config
 cd ~/nix-config
 ./install.sh
 ```
@@ -50,7 +44,7 @@ Keep the folder afterwards: your settings link to it. If you move it, run `./ins
    ```
 4. **Mac only: install your apps** with `make apps`. Edit `users/mac/Brewfile` first if you want fewer.
 5. **Open Alacritty and run `herdr`.** The prompt works as is; `p10k configure` changes its style.
-6. **Sign in:** `glab auth login`, `aws configure sso`, `gcloud auth login`, `claude`
+6. **Sign in:** `gh auth login` (needed to push changes), `glab auth login`, `aws configure sso`, `gcloud auth login`, `claude`
 7. **Open `nvim` once** and let it download its plugins. The first time takes a few minutes, because it also builds Go tools.
 
 ## Everyday use
